@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="pt-BR" class="dia">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estância Caipira · Buffet caipira e rodízio de pizza no Carrefour Vila Maria</title>
+<meta name="description" content="Restaurante caipira dentro do Carrefour Vila Maria (Marginal Tietê): buffet à vontade com 70 pratos quentes em panelas de barro, grelhados na hora, sushi e sobremesas. À noite, rodízio de pizza no forno a lenha. Todo dia, das 11h às 23h. Estacionamento grátis.">
+<meta name="theme-color" content="#F7EBCB">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Estância Caipira · Restaurante e Pizzaria">
+<meta property="og:description" content="De dia muita fartura… de noite, também! Buffet caipira à vontade e rodízio de pizza no Carrefour Vila Maria.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+/* Antes de pintar: JS, movimento reduzido e a face (almoço/jantar) pela hora real de São Paulo */
+(function(){
+  var d=document.documentElement;
+  d.classList.add('js');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+  var HORA_JANTAR=18; // a partir desta hora o site abre na face "jantar" (confirmar com a casa)
+  var face='dia';
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    var h=+p.find(function(x){return x.type==='hour'}).value;
+    if(h>=HORA_JANTAR||h<5) face='noite';
+  }catch(e){}
+  var q=/[?&]face=(dia|noite)/.exec(location.search); if(q) face=q[1];
+  if(face==='noite'){d.classList.remove('dia');d.classList.add('noite');}
+  d.dataset.ordem=face;
+  d.dataset.horaJantar=HORA_JANTAR;
+  try{ if(!d.classList.contains('rm') && sessionStorage.getItem('fitaVista')!=='1') d.classList.add('abre'); }catch(e){}
+  /* rede de segurança: se as bibliotecas não carregarem, nada fica invisível */
+  setTimeout(function(){ if(!window.__animOK) d.classList.remove('js','abre'); },4000);
+})();
+</script>
+<noscript><style>.so-js{display:none!important}</style></noscript>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300..900;1,400..700&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-dia.webp" imagesrcset="img/hero-dia-m.webp 560w, img/hero-dia.webp 1080w" imagesizes="(max-width: 900px) 100vw, 46vw">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Estância Caipira","alternateName":"Estância Caipira Restaurante e Pizzaria","servesCuisine":["Comida caipira","Comida mineira","Pizza","Grelhados"],"priceRange":"R$ 40–60","telephone":"+55-11-2954-2113","address":{"@type":"PostalAddress","streetAddress":"Av. Morvan Dias de Figueiredo, 3177 (dentro do Hipermercado Carrefour)","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"02063-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-23.5228502,"longitude":-46.6006394},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"23:00"}],"acceptsReservations":true,"sameAs":["https://www.instagram.com/estancia_caipira_sp/","https://www.facebook.com/EstanciaCaipiraSP/"]}
+</script>
+
+<style>
+/* ============ Tokens: duas faces ============ */
+:root{
+  --marca:#B0591E; --marca-esc:#7E3709; --marca-deep:#5E230A;
+  --creme:#F3E0AE; --amarelo:#EBD07D; --ouro:#DFB52B;
+  --azul:#0B1A54; --azul-esc:#07113a;
+  --vichy:repeating-linear-gradient(90deg,rgba(11,26,84,.55) 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,rgba(11,26,84,.55) 0 6px,transparent 6px 12px),#fff;
+  --vichy-p:repeating-linear-gradient(90deg,rgba(11,26,84,.55) 0 5px,transparent 5px 10px),repeating-linear-gradient(0deg,rgba(11,26,84,.55) 0 5px,transparent 5px 10px),#fff;
+  --pad:max(20px, env(safe-area-inset-left, 0px));
+  --pad-r:max(20px, env(safe-area-inset-right, 0px));
+  --wrap:1240px;
+  --topo:0px;
+  --raio:6px;
+  --t:.6s;
+}
+html.dia{
+  --bg:#FAF3E1; --bg-2:#F3E6C6; --papel:#FFFCF4; --ink:#3F1A06; --ink-2:#6E3210;
+  --acc:#B0591E; --acc-ink:#8A4113; --linha:rgba(110,50,16,.22); --sombra:rgba(94,35,10,.18);
+  --fio:#7E3709; --mark:rgba(223,181,43,.55);
+}
+html.noite{
+  --bg:#24100A; --bg-2:#311609; --papel:#3B1B0C; --ink:#F8E4C2; --ink-2:#E2C394;
+  --acc:#F08A3C; --acc-ink:#F5A464; --linha:rgba(248,228,194,.18); --sombra:rgba(0,0,0,.45);
+  --fio:#E9C99A; --mark:rgba(240,138,60,.42);
+}
+@media(min-width:901px){:root{--pad:max(40px, env(safe-area-inset-left, 0px));--pad-r:max(40px, env(safe-area-inset-right, 0px))}}
+@media(min-width:1921px){html{font-size:118.75%}}
+@media(min-width:2561px){html{font-size:150%}}
+@media(min-width:3201px){html{font-size:200%}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:calc(var(--topo) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif;
+  transition:background-color var(--t),color var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{width:min(100%,var(--wrap));margin-inline:auto;padding-left:var(--pad);padding-right:var(--pad-r)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;left:12px;top:12px;z-index:100;background:var(--azul);color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700;transform:translateY(calc(-100% - 24px))}
+.pular:focus{transform:none}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+html.noite :focus-visible{outline-color:var(--ink)}
+/* a virada em círculo (View Transition) sem transições CSS no meio */
+html.vt *,html.vt *::before,html.vt *::after{transition-duration:0s!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* texto que muda com a face (os dois estão no HTML) */
+html.dia .n{display:none!important}
+html.noite .d{display:none!important}
+
+/* ============ Botões ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.8em 1.35em;border-radius:999px;
+  font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.1;
+  transition:background-color .25s,color .25s,border-color .25s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.btn-wa{background:var(--marca);color:#fff}
+.btn-wa:hover{background:var(--marca-esc)}
+html.noite .btn-wa{background:#E07A2E;color:#1d0b03}
+html.noite .btn-wa:hover{background:#F5A464}
+.btn-sec{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-sec:hover{background:var(--ink);color:var(--bg)}
+.ic{width:1.25em;height:1.25em;flex:none}
+
+/* ============ Alternador Almoço | Jantar ============ */
+.alt{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;
+  background:var(--bg-2);border:1.5px solid var(--linha);isolation:isolate;transition:background-color var(--t)}
+.alt button{position:relative;z-index:1;border:0;background:none;min-height:44px;padding:0 1.1em;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font-weight:700;font-size:.95rem;color:var(--ink-2);transition:color .35s}
+.alt button[aria-pressed="true"]{color:#fff}
+html.noite .alt button[aria-pressed="true"]{color:#1d0b03}
+.alt .pino{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--marca);
+  transition:transform .45s cubic-bezier(.65,0,.35,1),background-color var(--t)}
+html.noite .alt .pino{transform:translateX(100%);background:#E07A2E}
+.alt.grande button{min-height:54px;font-size:1.1rem;padding:0 1.6em}
+
+/* ============ Topo fixo (computador) ============ */
+.topo{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--linha);transition:background-color var(--t),border-color var(--t);padding-top:env(safe-area-inset-top,0px)}
+/* 3 colunas: menu à esquerda (alinhado ao texto), a placa da logo no centro exato, Almoço/Jantar + Reservar à direita
+   (alinhados à foto). No alto da página a placa fica grande e "pendurada" abaixo do topo; ao rolar, encolhe para dentro dele. */
+.topo .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;height:68px}
+.topo nav{grid-column:1;grid-row:1;justify-self:start;display:flex;align-items:center;gap:2px;margin-left:-.8em}
+.topo .marca{grid-column:2;grid-row:1;align-self:start;margin-top:8px;display:flex;align-items:center;justify-content:center;height:52px;padding:4px 10px;
+  border-radius:8px;background:var(--creme);border:1px solid rgba(126,55,9,.18);
+  box-shadow:0 1px 0 rgba(94,35,10,.12),0 10px 26px -14px var(--sombra);
+  transform-origin:50% 0;transform:scale(2.15);transition:transform .45s cubic-bezier(.65,0,.35,1),box-shadow .45s}
+.topo.rolou .marca{transform:none;box-shadow:none}
+.topo .marca img{height:44px;width:auto}
+.topo-acoes{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:12px}
+.topo nav a{text-decoration:none;font-weight:600;font-size:.97rem;padding:.55em .8em;border-radius:6px}
+.topo nav a:hover{background:var(--bg-2)}
+.topo .btn{min-height:44px;padding:.6em 1.1em;font-size:.95rem}
+.topo nav a,.topo .btn{white-space:nowrap}
+@media(max-width:1180px){.topo .wrap{column-gap:14px}.topo nav{gap:0;margin-left:-.6em}.topo nav a{padding:.55em .6em}.topo .alt button{padding:0 .9em}.topo-acoes{gap:8px}}
+@media(max-width:1060px){.topo .btn .d,.topo .btn .n{display:none!important}.topo .btn::after{content:"Reservar"}}
+@media(max-width:1100px){.topo nav a[href="#avaliacoes"]{display:none}}
+@media(max-width:900px){.topo{display:none}}
+
+/* ============ Barra inferior (celular) ============ */
+.barra{display:none}
+@media(max-width:900px){
+  .barra{display:flex;gap:10px;align-items:center;position:fixed;z-index:50;left:0;right:0;bottom:0;
+    padding:10px var(--pad-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--pad);
+    background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--linha);transition:background-color var(--t)}
+  .barra .alt{flex:1 1 auto}
+  .barra .alt button{min-height:44px;padding:0 .6em;font-size:.93rem}
+  .barra .btn{flex:0 0 auto;min-height:52px;padding:.7em 1.05em;font-size:.95rem}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding-top:calc(68px + env(safe-area-inset-top,0px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center;
+  min-height:calc(100svh - 68px);padding-top:clamp(20px,3vh,40px);padding-bottom:clamp(24px,4vh,48px)}
+.placa{justify-self:start;display:block;background:var(--creme);border-radius:10px;padding:12px 18px;
+  box-shadow:0 1px 0 rgba(94,35,10,.15),0 10px 30px -14px var(--sombra);border:1px solid rgba(126,55,9,.18)}
+.placa img{width:clamp(140px,min(13vw,20vh),220px);height:auto}
+@media(min-width:901px){.hero .placa#placaHero{display:none}.hero .wrap{padding-top:clamp(56px,7vh,80px)}}
+.onde{margin-top:clamp(14px,2.2vh,22px);font-weight:600;font-size:.95rem;color:var(--ink-2);display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.onde .pt{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.onde strong{color:var(--ink);font-family:Bitter,serif}
+.hero h1{margin-top:.25em;font-weight:800;font-size:clamp(2.2rem,min(4.6vw,8.2vh),4.6rem);line-height:1.0;color:var(--ink);text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--acc)}
+.sub{margin-top:.9em;font-size:clamp(1rem,1.25vw,1.18rem);color:var(--ink-2);max-width:36em}
+.sub b{color:var(--ink);font-weight:700}
+
+/* fita do preço do dia: azul, com pontas em xadrez */
+.fita{position:relative;display:inline-flex;align-items:center;margin-top:clamp(16px,2.6vh,26px);min-height:46px;max-width:100%;
+  padding:.55em 1.6em;color:#fff;background:var(--azul);font-weight:600;font-size:clamp(.92rem,1.05vw,1.02rem);line-height:1.3;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
+.fita::before,.fita::after{content:"";position:absolute;top:0;bottom:0;width:22px;
+  background:var(--vichy-p)}
+.fita::before{left:0}.fita::after{right:0}
+html.noite .fita{box-shadow:0 0 0 1px rgba(248,228,194,.35)}
+.fita span{position:relative;padding-inline:.5em}
+.fita b{font-family:Bitter,serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:1.12em}
+.html-rm .fita{clip-path:none}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(16px,2.6vh,26px)}
+.ligue{font-size:.95rem;color:var(--ink-2)}
+.ligue a{font-weight:700;color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px;padding-block:12px;white-space:nowrap}
+.provas{display:flex;flex-wrap:wrap;gap:8px 22px;margin:clamp(18px,3vh,30px) 0 0;padding:clamp(14px,2vh,20px) 0 0;list-style:none;border-top:1px solid var(--linha);font-size:.93rem;color:var(--ink-2)}
+.provas li{display:flex;align-items:center;gap:.45em}
+.provas strong{color:var(--ink);font-family:Bitter,serif;font-size:1.05rem}
+.estrelas{color:var(--ouro);letter-spacing:1px}
+html.noite .estrelas{color:#F5B64A}
+
+.foto-hero{position:relative;margin:0;justify-self:end;width:100%;max-width:560px;aspect-ratio:4/5;max-height:calc(100svh - 150px);
+  border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);background:var(--bg-2)}
+.foto-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+.foto-hero .f-n{opacity:0}
+html.noite .foto-hero .f-n{opacity:1}
+html.noite .foto-hero .f-d{opacity:0}
+.etq{position:absolute;right:12px;bottom:12px;display:flex;align-items:stretch;background:#FFF8E6;color:#3F1A06;border-radius:4px;overflow:hidden;
+  font-weight:700;font-size:.88rem;line-height:1.2;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.etq::before{content:"";flex:0 0 12px;background:repeating-linear-gradient(90deg,rgba(11,26,84,.55) 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,rgba(11,26,84,.55) 0 4px,transparent 4px 8px),#fff}
+.etq span{padding:.5em .75em}
+.chips{display:none}
+
+@media(max-width:900px){
+  .hero{padding-top:0}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:0;gap:0}
+  .foto-hero{order:-1;align-self:stretch;max-width:none;width:auto;margin:0 calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad));
+    aspect-ratio:auto;height:clamp(200px,30svh,320px);max-height:none;border-radius:0;border:0}
+  .foto-hero .etq{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
+  .placa{margin-top:-48px;position:relative;z-index:2;padding:8px 12px}
+  .placa img{width:min(136px,36vw)}
+  .onde{margin-top:12px;font-size:.9rem;gap:2px 12px}
+  .onde .so-desk,.onde .pt{display:none}
+  .hero h1{font-size:clamp(2rem,9.4vw,2.9rem)}
+  .fita{font-size:.92rem;padding:.5em 1.4em}
+  .acoes .btn{flex:1 1 auto}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:18px calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad));padding:2px var(--pad-r) 6px var(--pad);scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--linha);border-radius:999px;padding:.6em 1em;min-height:44px;display:flex;align-items:center}
+  .provas{gap:8px 16px}
+}
+
+/* ============ Faixa da virada (bordão + 3D) ============ */
+.virada{position:relative;overflow:hidden;background:var(--bg-2);border-block:1px solid var(--linha);transition:background-color var(--t)}
+.virada .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(20px,4vw,60px);padding-block:clamp(48px,8vw,110px)}
+.bordao{font-family:Bitter,serif;font-weight:800;font-size:clamp(2.1rem,5.4vw,5.2rem);line-height:.98;letter-spacing:-.02em}
+.bordao small{display:block;font-size:.42em;font-weight:500;font-style:italic;letter-spacing:0;margin-top:.15em;color:var(--ink-2)}
+.bordao .l2{display:block;margin-top:.2em;color:var(--papel);-webkit-text-stroke:clamp(2px,.04em,4px) var(--ink-2);paint-order:stroke fill;transition:color .6s,-webkit-text-stroke-color .6s}
+.bordao .l2 small{-webkit-text-stroke:0;color:var(--ink-2);opacity:.75}
+html.noite .bordao .l2{color:var(--acc);-webkit-text-stroke-color:transparent}
+.virada .texto p{margin-top:1.1em;max-width:30em;color:var(--ink-2)}
+.virada .alt{margin-top:1.4em}
+.palco{position:relative;aspect-ratio:1/1.08;width:100%;max-width:640px;justify-self:center}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.palco .reserva{position:absolute;inset:8%;border-radius:50%;overflow:hidden;border:1px solid var(--fio)}
+.palco .reserva img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+.palco .reserva .f-n{opacity:0}
+html.noite .palco .reserva .f-n{opacity:1}
+html.noite .palco .reserva .f-d{opacity:0}
+.palco.webgl .reserva{display:none}
+.palco{margin-bottom:2.2em}
+.palco .leg{position:absolute;left:50%;bottom:-1.9em;transform:translateX(-50%);white-space:nowrap;font-size:.85rem;font-weight:600;color:var(--ink-2)}
+@media(max-width:900px){
+  .virada .wrap{grid-template-columns:1fr;text-align:left}
+  .palco{max-width:min(400px,100%);order:2}
+}
+
+/* ============ Seções ============ */
+.sec{padding-block:clamp(64px,9vw,130px);transition:background-color var(--t)}
+.sec.alt-bg{background:var(--bg-2)}
+.rotulo{display:inline-flex;align-items:center;gap:.6em;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink)}
+.rotulo::before{content:"";width:28px;height:2px;background:currentColor}
+.sec h2{margin-top:.35em;font-weight:800;font-size:clamp(2.4rem,6vw,4.8rem);line-height:.95;text-wrap:balance}
+.sec h2 em{font-style:italic;font-weight:600;color:var(--acc)}
+.lead{margin-top:1em;font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--ink-2);max-width:40em}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+@media(max-width:900px){.cab{grid-template-columns:1fr}}
+
+/* números que "engordam" (eixo wght da Bitter) */
+.nums{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,48px)}
+.num{display:flex;flex-direction:column}
+.num b{font-family:Bitter,serif;font-weight:800;font-size:clamp(3rem,6.5vw,5.6rem);line-height:.9;color:var(--acc);font-variant-numeric:tabular-nums}
+.num span{font-weight:600;color:var(--ink-2);font-size:.95rem;margin-top:.3em}
+html.js:not(.rm) .num b{font-weight:300}
+
+/* cardápio: buffet e pizzas trocam de lugar à noite */
+#cardapio{display:flex;flex-direction:column}
+#buffet{order:1}#pizzas{order:2}
+html[data-ordem="noite"] #buffet{order:2}
+html[data-ordem="noite"] #pizzas{order:1}
+html[data-ordem="noite"] .topo nav a[href="#pizzas"],html[data-ordem="noite"] .chips a[href="#pizzas"]{order:-1}
+#buffet,#pizzas{transition:opacity .3s}
+.trocando #buffet,.trocando #pizzas{opacity:0}
+
+/* balcões: fileiras com rolagem lateral nativa */
+.balcao{margin-top:clamp(40px,6vw,72px)}
+.balcao-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.balcao h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700}
+.balcao h3 small{font-family:"Hanken Grotesk",sans-serif;font-size:.5em;font-weight:600;color:var(--ink-2);margin-left:.6em;letter-spacing:0}
+.balcao .desc{margin-top:12px;color:var(--ink-2);max-width:46em}
+.balcao .desc b{color:var(--ink)}
+.setas{display:flex;gap:8px}
+.setas button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linha);background:var(--papel);cursor:pointer;display:grid;place-items:center;transition:background-color .2s,opacity .2s}
+.setas button:hover{background:var(--bg-2)}
+.setas button:disabled{opacity:.35;cursor:default}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,24vw,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin-top:18px;padding-bottom:12px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
+.fila::-webkit-scrollbar{height:6px}.fila::-webkit-scrollbar-thumb{background:var(--linha);border-radius:3px}
+.card{scroll-snap-align:start;position:relative;margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);aspect-ratio:1/1;background:var(--bg-2)}
+.card img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){
+  .fila{grid-auto-columns:78%;margin-inline:calc(-1 * var(--pad-r)) calc(-1 * var(--pad));padding-inline:var(--pad) var(--pad-r);scroll-padding-inline:var(--pad)}
+  .setas{display:none}
+}
+.dica{display:none;font-size:.85rem;color:var(--ink-2);margin-top:4px}
+@media(max-width:900px){.dica{display:block}}
+
+.aviso-noite{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px;padding:16px 20px;border-radius:var(--raio);
+  background:var(--papel);border:1px dashed var(--fio)}
+.aviso-noite p{flex:1 1 280px}
+.aviso-noite .btn{min-height:46px}
+
+/* ============ Preços ============ */
+.precos-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,56px);margin-top:clamp(30px,5vw,56px);align-items:start}
+@media(max-width:1000px){.precos-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .tabela th,.tabela td{padding:12px 10px}
+  .tabela td.v{font-size:1.05rem}
+  .tabela tr.hoje th::after{display:block;width:fit-content;margin:.35em 0 0}
+  /* no celular a tabela vira abas: mostra só a refeição escolhida */
+  html.js.dia .tabela .c-jan,html.js.noite .tabela .c-alm{display:none}
+  html.js .so-cel{display:inline-grid;margin-bottom:18px}
+}
+.so-cel{display:none}
+.carta .obs a{padding-block:12px}
+.tabela{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--papel);border-radius:var(--raio);overflow:hidden;
+  border:1px solid var(--linha);transition:background-color var(--t)}
+.tabela caption{caption-side:top;text-align:left;font-family:Bitter,serif;font-weight:700;font-size:1.3rem;padding:0 0 12px}
+.tabela th,.tabela td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--linha)}
+.tabela thead th{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.tabela td.v{font-family:Bitter,serif;font-weight:700;font-size:1.25rem;text-align:right;white-space:nowrap}
+.tabela thead th.v{text-align:right}
+.tabela tr:last-child th,.tabela tr:last-child td{border-bottom:0}
+.tabela tr.hoje{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.tabela tr.hoje th::after{content:"hoje";margin-left:.6em;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--azul);color:#fff;padding:.25em .55em;border-radius:999px;vertical-align:2px}
+html.dia .tabela td.c-alm,html.noite .tabela td.c-jan{color:var(--acc-ink)}
+.tabela td.cons{font-family:"Hanken Grotesk",sans-serif;font-weight:600;font-size:.95rem;color:var(--ink-2)}
+.notas{display:grid;gap:14px}
+.nota{padding:18px 20px;border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha)}
+.nota h3{font-size:1.2rem;font-weight:700}
+.nota p{margin-top:.5em;color:var(--ink-2);font-size:.98rem}
+.inclui{list-style:none;margin:.6em 0 0;padding:0;display:grid;gap:.35em;color:var(--ink-2);font-size:.98rem}
+.inclui li{display:flex;gap:.55em}
+.inclui li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:2px;background:var(--acc)}
+details.bebidas{margin-top:clamp(22px,3vw,34px);border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha)}
+details.bebidas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;font-weight:700;min-height:56px}
+details.bebidas summary::-webkit-details-marker{display:none}
+details.bebidas summary::after{content:"+";font-family:Bitter,serif;font-size:1.6rem;line-height:1;transition:transform .3s}
+details.bebidas[open] summary::after{transform:rotate(45deg)}
+.carta{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 36px;padding:0 20px 20px}
+.carta h4{font-family:Bitter,serif;font-size:1.05rem;margin:14px 0 6px;color:var(--acc-ink)}
+.carta ul{list-style:none;margin:0;padding:0}
+.carta li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted var(--linha);font-size:.95rem}
+.carta li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.carta .obs{grid-column:1/-1;font-size:.85rem;color:var(--ink-2);margin-top:8px}
+
+/* ============ Fim de ano ============ */
+.ceia{background:var(--papel);color:var(--ink);border-block:1px solid var(--linha);position:relative;transition:background-color var(--t)}
+.ceia .wrap{padding-block:clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ceia .rotulo{color:var(--acc-ink)}
+.ceia h2{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:800;margin-top:.3em}
+.ceia p{margin-top:.8em;color:var(--ink-2);max-width:32em}
+.ceia-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ceia-card{background:var(--bg);border:1px solid var(--linha);border-radius:var(--raio);padding:20px}
+.ceia-card h3{font-size:1.45rem}
+.ceia-card dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-variant-numeric:tabular-nums}
+.ceia-card dt{color:var(--ink-2)}
+.ceia-card dd{margin:0;font-family:Bitter,serif;font-weight:700;font-size:1.15rem}
+.ceia .btn{margin-top:1.4em}
+@media(max-width:900px){.ceia .wrap{grid-template-columns:1fr}.ceia-cards{grid-template-columns:1fr}}
+
+/* ============ Comemore ============ */
+.comemore{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.comemore figure{margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);aspect-ratio:1/1;position:relative}
+.comemore figure img{width:100%;height:100%;object-fit:cover}
+.presente{margin-top:1.4em;padding:20px 22px;border-left:4px solid var(--acc);background:var(--papel);border-radius:0 var(--raio) var(--raio) 0}
+.presente strong{font-family:Bitter,serif;font-size:1.3rem;display:block;line-height:1.2}
+.presente p{margin-top:.4em;color:var(--ink-2);font-size:.95rem}
+.citacao{margin:1.4em 0 0;font-size:1.02rem;color:var(--ink-2)}
+.citacao q{font-style:italic}
+.citacao cite{display:block;margin-top:.35em;font-style:normal;font-weight:700;font-size:.9rem;color:var(--ink)}
+@media(max-width:900px){.comemore{grid-template-columns:1fr}.comemore figure{max-width:520px}}
+
+/* ============ Avaliações ============ */
+.av{padding:clamp(20px,2.6vw,30px);border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha);transition:background-color var(--t)}
+.av .topo-av{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:.9rem;color:var(--ink-2)}
+.av .topo-av b{color:var(--ink);font-size:1rem}
+.av blockquote{margin:.7em 0 0;font-size:clamp(1.02rem,1.3vw,1.14rem);line-height:1.6}
+.av mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 .1em}
+.nota-google{margin-top:20px;padding:20px;border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha);display:grid;gap:4px}
+.nota-google b{font-family:Bitter,serif;font-size:3rem;line-height:1}
+.nota-google a{margin-top:8px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+
+/* ============ Como chegar ============ */
+/* passos | fachada na mesma altura (a foto acompanha a lista, sem buraco embaixo); o mapa ao vivo ocupa a largura toda logo abaixo */
+.chegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);row-gap:clamp(18px,2.4vw,28px);margin-top:clamp(28px,5vw,56px);align-items:stretch}
+.chegar .mapa-col{grid-column:1 / -1}
+@media(min-width:1181px){
+  .chegar{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+  .chegar .passos{gap:10px}
+  .chegar .passos li{padding:13px 16px}
+}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.passos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha)}
+.passos .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--acc-ink)}
+.passos b{display:block;font-size:1.05rem}
+.passos p{color:var(--ink-2);font-size:.97rem;margin-top:.15em}
+.passos a{font-weight:700;padding-block:12px;white-space:nowrap}
+/* coluna da direita: a foto da fachada (como antes) e, embaixo dela, o mapa do Google ao vivo (arrasta, aproxima, abre rotas) */
+.mapa-box{border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);background:var(--bg-2);position:relative;height:clamp(320px,30vw,460px)}
+.mapa-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ao-vivo{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:.5em;padding:.4em .75em;border-radius:999px;
+  background:#FFF8E6;color:#3F1A06;font-weight:700;font-size:.78rem;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);pointer-events:none}
+.ao-vivo i{width:8px;height:8px;border-radius:50%;background:#1E8E3E;box-shadow:0 0 0 0 rgba(30,142,62,.5);animation:vivo 2s infinite}
+@keyframes vivo{70%{box-shadow:0 0 0 8px rgba(30,142,62,0)}100%{box-shadow:0 0 0 0 rgba(30,142,62,0)}}
+@media (prefers-reduced-motion: reduce){.ao-vivo i{animation:none}}
+.fachada{position:relative;margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);min-height:100%;background:var(--bg-2)}
+.fachada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 50%} /* o letreiro fica entre 7% e 77% da largura da foto */
+/* telas médias (901 a 1180): a coluna ficaria estreita e alta demais para a foto; tudo em uma coluna, passos em 2 colunas */
+@media(min-width:901px) and (max-width:1180px){
+  .chegar{grid-template-columns:minmax(0,1fr)}
+  .chegar .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chegar .passos li:last-child{grid-column:1 / -1}
+  .fachada{min-height:0;aspect-ratio:16/8}
+  .fachada img{object-position:50% 40%}
+}
+.links-mapa{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.horario{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;color:var(--ink-2)}
+.horario b{color:var(--ink)}
+@media(max-width:900px){.chegar{grid-template-columns:1fr}.fachada{min-height:0;aspect-ratio:4/3}.mapa-box{height:auto;aspect-ratio:4/3.4}}
+
+/* ============ Final + rodapé ============ */
+.final{text-align:center;background:var(--bg-2);border-top:1px solid var(--linha)}
+.final .bordao{font-size:clamp(2.2rem,6vw,5rem)}
+.final .bordao .l2{color:var(--acc);-webkit-text-stroke:0}
+.final .hoje-precos{margin:1.4em auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:10px 28px;font-size:1.05rem;color:var(--ink-2)}
+@media(max-width:560px){.final .hoje-precos{flex-direction:column;align-items:center;gap:4px}.final .hoje-precos span:last-child{font-size:.9rem;opacity:.85}}
+.final .hoje-precos b{font-family:Bitter,serif;color:var(--ink);font-size:1.3rem}
+.final .acoes{justify-content:center}
+.rodape{background:#1A0B05;color:#EBD8B5;padding:48px 0 calc(32px + env(safe-area-inset-bottom,0px));position:relative}
+.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:var(--vichy)}
+.rodape .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:start}
+.rodape .placa{padding:8px 12px}
+.rodape .placa img{width:150px}
+.rodape p,.rodape li{font-size:.93rem;line-height:1.7}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape a{color:#FFF8E6;text-underline-offset:3px}
+.rodape li a{display:inline-flex;align-items:center;min-height:44px}
+.rodape a[href^="tel:"],.rodape a[data-wa]{white-space:nowrap}
+.rodape .peq{grid-column:1/-1;font-size:.8rem;color:#bfa985;border-top:1px solid rgba(235,216,181,.15);padding-top:16px}
+@media(max-width:900px){.rodape .wrap{grid-template-columns:1fr}}
+
+/* ================= FUNDOS LIMPOS: cor lisa e uma luz suave em poucos lugares ================= */
+html.dia{--luz:rgba(255,255,255,.75);--brasa:rgba(224,122,46,.10)}
+html.noite{--luz:rgba(240,138,60,.12);--brasa:rgba(240,120,40,.20)}
+.hero{background:radial-gradient(60% 75% at 30% 0%,var(--luz),transparent 70%)}
+.virada{background:radial-gradient(40% 60% at 74% 55%,var(--luz),transparent 72%),var(--bg-2);overflow:hidden;overflow:clip}
+html.noite .virada{background:radial-gradient(40% 60% at 74% 58%,var(--brasa),transparent 72%),var(--bg-2)}
+.final{background:radial-gradient(50% 70% at 50% 40%,var(--luz),transparent 72%),var(--bg-2);overflow:hidden;overflow:clip}
+@media(max-width:900px){
+  .virada{background:radial-gradient(80% 38% at 50% 80%,var(--luz),transparent 72%),var(--bg-2)}
+  html.noite .virada{background:radial-gradient(80% 38% at 50% 80%,var(--brasa),transparent 72%),var(--bg-2)}
+}
+/* paralaxe: as duas linhas do bordão andam em sentidos opostos (site.js) */
+.bordao .l1{display:block}
+
+/* ================= AVALIAÇÕES: cada trecho ao lado da foto que prova; nada preso na tela ================= */
+#avaliacoes .cab .nota-google{margin-top:0;min-width:240px}
+.av-mural{display:grid;gap:clamp(36px,5.5vw,80px);margin-top:clamp(28px,5vw,56px)}
+.av-bloco{display:grid;gap:clamp(14px,1.8vw,22px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"g a1" "g a2" "g p"}
+.av-bloco.inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"a1 g" "a2 g" "p g"}
+.av-bloco.largo{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"g g g" "a1 a2 p"}
+.av-bloco .f-g{grid-area:g}.av-bloco .a1{grid-area:a1}.av-bloco .a2{grid-area:a2}.av-bloco .f-p,.av-bloco .f-par{grid-area:p}
+.av-bloco .av{display:flex;flex-direction:column;justify-content:center}
+.av-foto{position:relative;margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--fio);background:var(--bg-2)}
+.av-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av-foto.f-g{min-height:clamp(380px,40vw,640px)}
+.av-foto.f-p{aspect-ratio:2/1}
+.f-par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,22px)}
+.f-par .av-foto{aspect-ratio:4/3}
+.largo .f-g{min-height:0;aspect-ratio:21/9}
+.largo .f-p{aspect-ratio:auto;min-height:240px}
+.av-credito{margin-top:22px;font-size:.85rem;color:var(--ink-2)}
+@media(max-width:900px){
+  .av-bloco,.av-bloco.inv,.av-bloco.largo{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "a1" "a2" "p"}
+  .av-foto.f-g{min-height:0;aspect-ratio:4/3}
+  .largo .f-g{aspect-ratio:16/10}
+  .largo .f-p,.av-foto.f-p{aspect-ratio:16/9;min-height:0}
+  #avaliacoes .cab .nota-google{min-width:0}
+}
+/* a etiqueta do forno fica no alto: a boca do forno está embaixo */
+.f-par .av-foto:first-child .etq{top:12px;bottom:auto}
+/* par de fotos pequenas no celular: etiqueta menor, para não cobrir a foto */
+@media(max-width:600px){
+  .f-par .etq{right:6px;bottom:6px;font-size:.7rem;max-width:calc(100% - 12px)}
+  .f-par .av-foto:first-child .etq{top:6px;bottom:auto}
+  .f-par .etq::before{flex-basis:8px}
+  .f-par .etq span{padding:.35em .5em}
+}
+@media(min-width:600px) and (max-width:900px){
+  .av-bloco,.av-bloco.inv,.av-bloco.largo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"g g" "a1 a2" "p p"}
+}
+/* ============ Entradas (só com JS e sem movimento reduzido) ============ */
+html.js:not(.rm) .rv{opacity:0;transform:translateY(22px)}
+html.js.abre .topo .alt .pino,html.js.abre .barra .alt .pino{transform:translateX(100%)}
+html.js.abre.noite .topo .alt .pino,html.js.abre.noite .barra .alt .pino{transform:none}
+html.js:not(.rm) .fita.pre{clip-path:polygon(0 0,0 0,0 50%,0 100%,0 100%,0 50%)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+/* ============ TV e 4K: tudo em rem acompanha a fonte raiz ============ */
+@media(min-width:1921px){
+  :root{--wrap:77.5rem}
+  .topo .wrap{height:4.25rem}
+  .topo .marca{height:3.25rem;margin-top:.5rem}
+  .topo .marca img{height:2.75rem}
+  .hero{padding-top:calc(4.25rem + env(safe-area-inset-top,0px))}
+  .hero .wrap{min-height:calc(100svh - 4.25rem)}
+  .foto-hero{max-width:35rem;max-height:calc(100svh - 9.4rem)}
+  .palco{max-width:40rem}
+  .fila{grid-auto-columns:clamp(15rem,24vw,20rem)}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ======== TOPO (computador) ======== -->
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Estância Caipira, voltar ao início"><img src="img/logo-440.webp" alt="" width="845" height="665"></a>
+    <nav aria-label="Seções">
+      <a href="#buffet">Buffet</a>
+      <a href="#pizzas">Pizzas</a>
+      <a href="#precos">Preços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#como-chegar">Como chegar</a>
+    </nav>
+    <div class="topo-acoes">
+    <div class="alt so-js" role="group" aria-label="Mostrar o site para o almoço ou o jantar">
+      <span class="pino" aria-hidden="true"></span>
+      <button type="button" data-face="dia" aria-pressed="true">Almoço</button>
+      <button type="button" data-face="noite" aria-pressed="false">Jantar</button>
+    </div>
+    <a class="btn btn-wa" data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+      <span class="d">Reservar almoço</span><span class="n">Reservar jantar</span>
+    </a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-texto">
+      <a class="placa" id="placaHero" href="#inicio" aria-label="Estância Caipira · Restaurante e Pizzaria">
+        <img src="img/logo-440.webp" srcset="img/logo-440.webp 440w, img/logo.webp 845w" sizes="(max-width:900px) 136px, 220px" alt="Estância Caipira · Restaurante e Pizzaria" width="845" height="665" fetchpriority="high">
+      </a>
+      <p class="onde"><span><span class="estrelas" aria-hidden="true">★</span> <strong>4,5</strong> (19 mil no Google)</span><span class="pt" aria-hidden="true"></span><span>Dentro do Carrefour Vila Maria</span><span class="pt so-desk" aria-hidden="true"></span><span class="so-desk">Marginal Tietê</span></p>
+      <h1 id="h1">Buffet caipira <em>à vontade</em> e rodízio de pizza</h1>
+      <p class="sub">
+        <span class="d"><b>70 pratos caipiras e mineiros</b> em panelas de barro, grelhados na hora, sushi e 25 sobremesas. À noite, o buffet continua e a pizza do forno a lenha vem à mesa.</span>
+        <span class="n">O buffet caipira continua no jantar e a <b>pizza do forno a lenha</b> vem à mesa: mais de 40 sabores, salgados e doces, à vontade.</span>
+      </p>
+      <p class="fita pre" id="fita" aria-live="polite"><span id="fitaTxt">Todo dia, das 11h às 23h · buffet a partir de <b>R$ 42,90</b> · bebidas à parte</span></p>
+      <div class="acoes">
+        <a class="btn btn-wa" data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span class="d">Reservar almoço</span><span class="n">Reservar jantar</span>
+        </a>
+        <a class="btn btn-sec" href="#precos">Ver preços</a>
+      </div>
+      <p class="ligue" style="margin-top:12px">Prefere ligar? <a href="tel:+551129542113">(11) 2954-2113</a></p>
+      <nav class="chips" aria-label="Seções">
+        <a href="#buffet">Buffet</a><a href="#pizzas">Pizzas</a><a href="#precos">Preços</a><a href="#avaliacoes">Avaliações</a><a href="#como-chegar">Como chegar</a>
+      </nav>
+      <ul class="provas">
+        <li><span class="estrelas" aria-hidden="true">★★★★★</span><span><strong>4,5</strong> · 19.417 avaliações no Google</span></li>
+        <li>Estacionamento grátis</li>
+        <li>Todo dia, 11h às 23h</li>
+      </ul>
+    </div>
+    <figure class="foto-hero">
+      <img class="f-d" src="img/hero-dia.webp" srcset="img/hero-dia-m.webp 560w, img/hero-dia.webp 1080w" sizes="(max-width: 900px) 100vw, 46vw" alt="Panelas de barro fumegantes no buffet caipira da Estância" width="1080" height="1350">
+      <img class="f-n" src="img/hero-noite.webp" srcset="img/hero-noite-m.webp 560w, img/hero-noite.webp 1030w" sizes="(max-width: 900px) 100vw, 46vw" alt="Pizza saindo do forno a lenha" width="1030" height="1150" loading="lazy">
+      <figcaption class="etq"><span class="d">Panelas de barro do buffet</span><span class="n">Direto do forno a lenha</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======== A VIRADA ======== -->
+<section class="virada" id="virada" aria-labelledby="bordao">
+  <div class="wrap">
+    <div class="texto">
+      <h2 class="bordao rv" id="bordao"><span class="l1">De dia, muita fartura…</span><span class="l2">de noite, também!</span></h2>
+      <p class="rv">
+        <span class="d">No almoço, o buffet caipira em panelas de barro. No jantar, o mesmo buffet e mais o rodízio de pizza assada no forno a lenha. Toque em <b>Jantar</b> e veja a casa virar.</span>
+        <span class="n">No jantar, o buffet caipira segue no balcão e as pizzas do rodízio são servidas na mesa, quentinhas. Toque em <b>Almoço</b> para ver o dia.</span>
+      </p>
+      <div class="alt grande so-js rv" role="group" aria-label="Mostrar o site para o almoço ou o jantar">
+        <span class="pino" aria-hidden="true"></span>
+        <button type="button" data-face="dia" aria-pressed="true">Almoço</button>
+        <button type="button" data-face="noite" aria-pressed="false">Jantar</button>
+      </div>
+    </div>
+    <div class="palco" id="palco">
+      <div class="reserva" aria-hidden="true">
+        <img class="f-d" src="img/q-panelas-m.webp" alt="" width="560" height="560" loading="lazy">
+        <img class="f-n" src="img/p-forno-m.webp" alt="" width="560" height="560" loading="lazy">
+      </div>
+      <canvas id="panela" aria-label="Panela de barro que vira forno a lenha" role="img"></canvas>
+      <p class="leg"><span class="d">A panela de barro do almoço…</span><span class="n">…vira o forno a lenha, e a pizza sai.</span></p>
+    </div>
+  </div>
+</section>
+
+<div id="cardapio">
+<!-- ======== BUFFET ======== -->
+<section class="sec" id="buffet" aria-labelledby="h-buffet">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="rotulo">Buffet à vontade · almoço e jantar</span>
+        <h2 id="h-buffet" class="rv">Buffet</h2>
+        <p class="lead rv">Comida caipira e mineira, de casa de vó: tudo à vontade, com sobremesa incluída.</p>
+      </div>
+      <div class="nums rv" aria-label="O buffet em números">
+        <div class="num"><b data-n="70">70</b><span>pratos quentes</span></div>
+        <div class="num"><b data-n="25">25</b><span>sobremesas</span></div>
+      </div>
+    </div>
+    <p class="aviso-noite n" style="display:flex"><span style="flex:1 1 280px">O buffet caipira <b>continua no jantar</b>, junto com o rodízio de pizza.</span></p>
+
+    <div class="balcao" data-fila>
+      <div class="balcao-cab"><h3>Quentes <small>em panelas de barro</small></h3><div class="setas so-js"><button type="button" data-ant aria-label="Fotos anteriores dos quentes">‹</button><button type="button" data-prox aria-label="Próximas fotos dos quentes">›</button></div></div>
+      <p class="desc">Mais lembrados pelos clientes: <b>arroz tropeiro, feijoada completa, frango mineiro ensopado, ossobuco, moela, manjubinha frita, creme de milho e mocotó.</b></p>
+      <div class="fila" tabindex="0" aria-label="Fotos dos pratos quentes (role para o lado)">
+        <figure class="card"><img src="img/q-panelas.webp" srcset="img/q-panelas-m.webp 560w, img/q-panelas.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Panelas de barro com massa, frango e legumes" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Panelas de barro</span></figcaption></figure>
+        <figure class="card"><img src="img/q-feijoada.webp" srcset="img/q-feijoada-m.webp 560w, img/q-feijoada.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Feijoada sendo servida com concha" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Feijoada completa</span></figcaption></figure>
+        <figure class="card"><img src="img/q-fumegantes.webp" srcset="img/q-fumegantes-m.webp 560w, img/q-fumegantes.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Quentes saindo fumaça no balcão" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Saindo fumacinha</span></figcaption></figure>
+        <figure class="card"><img src="img/q-acebolada.webp" srcset="img/q-acebolada-m.webp 560w, img/q-acebolada.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Panela de barro com carne acebolada e milho" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Carne acebolada</span></figcaption></figure>
+        <figure class="card"><img src="img/q-prato.webp" srcset="img/q-prato-m.webp 560w, img/q-prato.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Prato sendo montado sobre as panelas do buffet" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Monte o seu prato</span></figcaption></figure>
+        <figure class="card"><img src="img/q-balcao.webp" srcset="img/q-balcao-m.webp 560w, img/q-balcao.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Balcão do buffet com objetos caipiras pendurados" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>O balcão caipira</span></figcaption></figure>
+        <figure class="card"><img src="img/q-70.webp" srcset="img/q-70-m.webp 560w, img/q-70.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Vista do buffet com dezenas de panelas de barro" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>70 opções de comida raiz</span></figcaption></figure>
+      </div>
+      <p class="dica">Deslize para ver mais →</p>
+    </div>
+
+    <div class="balcao" data-fila>
+      <div class="balcao-cab"><h3>Grelhados <small>feitos na hora</small></h3><div class="setas so-js"><button type="button" data-ant aria-label="Fotos anteriores dos grelhados">‹</button><button type="button" data-prox aria-label="Próximas fotos dos grelhados">›</button></div></div>
+      <p class="desc"><b>Fraldinha, cupim, costela e panceta</b> direto da grelha, além de linguiça e pão de alho. Não é churrascaria: são carnes grelhadas dentro do buffet.</p>
+      <div class="fila" tabindex="0" aria-label="Fotos dos grelhados (role para o lado)">
+        <figure class="card"><img src="img/g-fraldinha.webp" srcset="img/g-fraldinha-m.webp 560w, img/g-fraldinha.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Fraldinha sendo fatiada no espeto" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Fraldinha fatiada na hora</span></figcaption></figure>
+        <figure class="card"><img src="img/g-linguica.webp" srcset="img/g-linguica-m.webp 560w, img/g-linguica.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Travessas de barro com linguiça, frango e fritas" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Linguiça e acompanhamentos</span></figcaption></figure>
+        <figure class="card"><img src="img/g-prato.webp" srcset="img/g-prato-m.webp 560w, img/g-prato.webp 1080w" sizes="(max-width:900px) 78vw, 24vw" alt="Prato com carnes grelhadas, linguiça e fritas" width="1080" height="1080" loading="lazy"><figcaption class="etq"><span>Prato da grelha</span></figcaption></figure>
+      </div>
+      <p class="dica">Deslize para ver mais →</p>
+    </div>
+
+    <div class="balcao" data-fila>
+      <div class="balcao-cab"><h3>Saladas e sushi <small>frescos no balcão</small></h3><div class="setas so-js"><button type="button" data-ant aria-label="Fotos anteriores das saladas">‹</button><button type="button" data-prox aria-label="Próximas fotos das saladas">›</button></div></div>
+      <p class="desc">Rampa de saladas cheia de variedade e uma <b>ilha de sushi</b> no meio do buffet.</p>
+      <div class="fila" tabindex="0" aria-label="Fotos das saladas e do sushi (role para o lado)">
+        <figure class="card"><img src="img/s-saladas.webp" srcset="img/s-saladas-m.webp 560w, img/s-saladas.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Saladas coloridas no balcão" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Saladas</span></figcaption></figure>
+        <figure class="card"><img src="img/s-sushi.webp" srcset="img/s-sushi-m.webp 560w, img/s-sushi.webp 1080w" sizes="(max-width:900px) 78vw, 24vw" alt="Ilha de sushi do buffet" width="1080" height="1080" loading="lazy"><figcaption class="etq"><span>Ilha de sushi</span></figcaption></figure>
+        <figure class="card"><img src="img/s-servindo.webp" srcset="img/s-servindo-m.webp 560w, img/s-servindo.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Cliente servindo salada no prato" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Rampa de saladas</span></figcaption></figure>
+      </div>
+      <p class="dica">Deslize para ver mais →</p>
+    </div>
+
+    <div class="balcao" data-fila>
+      <div class="balcao-cab"><h3>Sobremesas <small>já incluídas no buffet</small></h3><div class="setas so-js"><button type="button" data-ant aria-label="Fotos anteriores das sobremesas">‹</button><button type="button" data-prox aria-label="Próximas fotos das sobremesas">›</button></div></div>
+      <p class="desc"><b>Pudim, doce de leite, doces de milho, compotas, bolos e gelatinas</b>: 25 opções para fechar com chave de ouro.</p>
+      <div class="fila" tabindex="0" aria-label="Fotos das sobremesas (role para o lado)">
+        <figure class="card"><img src="img/d-pudim.webp" srcset="img/d-pudim-m.webp 560w, img/d-pudim.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pudim de leite na mesa de sobremesas" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Pudim de leite</span></figcaption></figure>
+        <figure class="card"><img src="img/d-doces.webp" srcset="img/d-doces-m.webp 560w, img/d-doces.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Mesa de doces com bolo, suspiro e gelatinas" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Mesa de doces</span></figcaption></figure>
+        <figure class="card"><img src="img/d-bolo.webp" srcset="img/d-bolo-m.webp 560w, img/d-bolo.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Bolo com cobertura amarela entre os doces" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Bolos</span></figcaption></figure>
+        <figure class="card"><img src="img/d-pudins.webp" srcset="img/d-pudins-m.webp 560w, img/d-pudins.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Doces caseiros, goiabada e manjar" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Doces caseiros</span></figcaption></figure>
+      </div>
+      <p class="dica">Deslize para ver mais →</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PIZZAS ======== -->
+<section class="sec alt-bg" id="pizzas" aria-labelledby="h-pizzas">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="rotulo">Rodízio no jantar · forno a lenha</span>
+        <h2 id="h-pizzas" class="rv">Pizzas</h2>
+        <p class="lead rv">Salgadas e doces, assadas na hora no forno a lenha e servidas na mesa, à vontade.</p>
+      </div>
+      <div class="nums rv" aria-label="O rodízio em números">
+        <div class="num"><b data-n="40">40</b><span>sabores, ou mais</span></div>
+      </div>
+    </div>
+    <div class="aviso-noite d so-js">
+      <p>O rodízio de pizza é servido <b>no jantar</b>, junto com o buffet caipira.</p>
+      <button type="button" class="btn btn-sec" data-face="noite">Ver como é à noite</button>
+    </div>
+    <div class="balcao" data-fila>
+      <div class="balcao-cab"><h3>Do forno para a mesa</h3><div class="setas so-js"><button type="button" data-ant aria-label="Fotos anteriores das pizzas">‹</button><button type="button" data-prox aria-label="Próximas fotos das pizzas">›</button></div></div>
+      <div class="fila" tabindex="0" aria-label="Fotos das pizzas (role para o lado)">
+        <figure class="card"><img src="img/p-forno.webp" srcset="img/p-forno-m.webp 560w, img/p-forno.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pizza na boca do forno a lenha" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Saindo do forno a lenha</span></figcaption></figure>
+        <figure class="card"><img src="img/p-brocolis.webp" srcset="img/p-brocolis-m.webp 560w, img/p-brocolis.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pizzas sobre toalha xadrez azul, com vinho" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Brócolis, na toalha xadrez</span></figcaption></figure>
+        <figure class="card"><img src="img/p-marguerita.webp" srcset="img/p-marguerita-m.webp 560w, img/p-marguerita.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pizza com tomate e vinho no salão" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Tomate e muçarela</span></figcaption></figure>
+        <figure class="card"><img src="img/p-milho.webp" srcset="img/p-milho-m.webp 560w, img/p-milho.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pizza de milho com vinho na mesa de madeira" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Milho</span></figcaption></figure>
+        <figure class="card"><img src="img/p-fatia.webp" srcset="img/p-fatia-m.webp 560w, img/p-fatia.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Fatia de pizza sendo servida na mesa" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Servida na mesa</span></figcaption></figure>
+        <figure class="card"><img src="img/p-chocolate.webp" srcset="img/p-chocolate-m.webp 560w, img/p-chocolate.webp 1030w" sizes="(max-width:900px) 78vw, 24vw" alt="Pizza de chocolate com confeitos coloridos diante do forno" width="1030" height="1030" loading="lazy"><figcaption class="etq"><span>Doce: chocolate com confeitos</span></figcaption></figure>
+      </div>
+      <p class="dica">Deslize para ver mais →</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======== PREÇOS ======== -->
+<section class="sec" id="precos" aria-labelledby="h-precos">
+  <div class="wrap">
+    <span class="rotulo">Preço fixo por pessoa</span>
+    <h2 id="h-precos" class="rv">Preços</h2>
+    <p class="lead rv">Você paga um valor por pessoa e come à vontade, <b>sobremesa incluída</b>. O preço muda conforme o dia e a refeição. Bebidas são cobradas à parte.</p>
+    <div class="precos-grid">
+      <div>
+        <div class="alt so-js so-cel" role="group" aria-label="Ver os preços do almoço ou do jantar">
+          <span class="pino" aria-hidden="true"></span>
+          <button type="button" data-face="dia" aria-pressed="true">Almoço</button>
+          <button type="button" data-face="noite" aria-pressed="false">Jantar</button>
+        </div>
+        <table class="tabela rv" id="tabAdulto">
+          <caption>Adulto</caption>
+          <thead><tr><th scope="col">Dia</th><th scope="col" class="v c-alm">Almoço</th><th scope="col" class="v c-jan">Jantar</th></tr></thead>
+          <tbody>
+            <tr data-dias="1,2,3,4"><th scope="row">Segunda a quinta</th><td class="v c-alm">R$ 42,90</td><td class="v c-jan">R$ 42,90</td></tr>
+            <tr data-dias="5"><th scope="row">Sexta</th><td class="v c-alm">R$ 42,90</td><td class="v c-jan">R$ 49,90</td></tr>
+            <tr data-dias="6"><th scope="row">Sábado</th><td class="v c-alm">R$ 59,90</td><td class="v c-jan">R$ 49,90</td></tr>
+            <tr data-dias="0"><th scope="row">Domingo</th><td class="v c-alm">R$ 59,90</td><td class="v c-jan">R$ 42,90</td></tr>
+            <tr data-dias="feriado"><th scope="row">Feriados</th><td class="v c-alm">R$ 59,90</td><td class="v c-jan cons">Consulte</td></tr>
+          </tbody>
+        </table>
+        <table class="tabela rv" id="tabInfantil" style="margin-top:22px">
+          <caption>Crianças de 6 a 10 anos</caption>
+          <thead><tr><th scope="col">Dia</th><th scope="col" class="v c-alm">Almoço</th><th scope="col" class="v c-jan">Jantar</th></tr></thead>
+          <tbody>
+            <tr data-dias="1,2,3,4"><th scope="row">Segunda a quinta</th><td class="v c-alm">R$ 30,00</td><td class="v c-jan">R$ 30,00</td></tr>
+            <tr data-dias="5"><th scope="row">Sexta</th><td class="v c-alm">R$ 30,00</td><td class="v c-jan">R$ 40,00</td></tr>
+            <tr data-dias="6"><th scope="row">Sábado</th><td class="v c-alm">R$ 40,00</td><td class="v c-jan">R$ 40,00</td></tr>
+            <tr data-dias="0"><th scope="row">Domingo</th><td class="v c-alm">R$ 40,00</td><td class="v c-jan">R$ 30,00</td></tr>
+            <tr data-dias="feriado"><th scope="row">Feriados</th><td class="v c-alm">R$ 40,00</td><td class="v c-jan cons">Consulte</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notas">
+        <div class="nota rv">
+          <h3>No almoço</h3>
+          <ul class="inclui"><li>Buffet caipira e mineiro à vontade</li><li>Grelhados na hora, saladas e sushi</li><li>Mesa de sobremesas</li></ul>
+        </div>
+        <div class="nota rv">
+          <h3>No jantar</h3>
+          <ul class="inclui"><li>O mesmo buffet caipira</li><li>Rodízio de pizza servido na mesa</li><li>Mesa de sobremesas</li></ul>
+        </div>
+        <div class="nota rv">
+          <h3>Bom saber</h3>
+          <p>Aceitamos vale-refeição (Alelo, Pluxee e Ticket), crédito e débito. Bebidas à parte. Valores podem mudar: na dúvida, confirme pelo WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="bebidas rv">
+      <summary>Carta de bebidas</summary>
+      <div class="carta">
+        <div><h4>Sem álcool</h4><ul>
+          <li><span>Sucos</span><span>R$ 12,99</span></li>
+          <li><span>Limonada suíça</span><span>R$ 13,99</span></li>
+          <li><span>Suco misto</span><span>R$ 13,99</span></li>
+          <li><span>Refrigerante</span><span>R$ 12,99</span></li>
+          <li><span>Água</span><span>R$ 7,99</span></li>
+          <li><span>Café expresso</span><span>R$ 6,99</span></li>
+        </ul></div>
+        <div><h4>Cervejas</h4><ul>
+          <li><span>Heineken ou Original</span><span>R$ 20,99</span></li>
+          <li><span>Brahma ou Skol</span><span>R$ 20,99</span></li>
+          <li><span>Long neck</span><span>R$ 14,99</span></li>
+        </ul></div>
+        <div><h4>Caipirinhas</h4><ul>
+          <li><span>Caipirinha de cachaça</span><span>R$ 25,99</span></li>
+          <li><span>Caipirinha especial</span><span>R$ 32,99</span></li>
+          <li><span>Caipirinha de vinho</span><span>R$ 27,99</span></li>
+          <li><span>Caipiroska</span><span>R$ 29,99</span></li>
+          <li><span>Saquerita</span><span>R$ 27,99</span></li>
+        </ul></div>
+        <div><h4>Vinhos e espumantes</h4><ul>
+          <li><span>Tinto suave Avvio</span><span>R$ 69,99</span></li>
+          <li><span>Espumantes Don Guerino</span><span>a partir de R$ 69,99</span></li>
+          <li><span>Vinhos Sinais</span><span>a partir de R$ 74,99</span></li>
+          <li><span>Don Guerino Reserva</span><span>R$ 99,99</span></li>
+        </ul></div>
+        <p class="obs">Sucos: laranja, morango, abacaxi, abacaxi com hortelã, mamão, maracujá, caju, melancia, acerola e limão. A carta completa, com whiskies, doses, cachaças e outros vinhos, está no <a href="https://cardapionanet.com.br/estcaipirasp/" target="_blank" rel="noopener">cardápio online</a>.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ======== FIM DE ANO (some sozinho depois de 1º de janeiro de 2027) ======== -->
+<section class="ceia" id="ceia" aria-labelledby="h-ceia" data-ate="2027-01-02">
+  <div class="wrap">
+    <div>
+      <span class="rotulo">Fim de ano na Estância</span>
+      <h2 id="h-ceia">Ceia de Natal e Réveillon</h2>
+      <p>Buffet especial com fogão caipira, um espumante por casal e música ao vivo. Reservas abertas pelo WhatsApp.</p>
+      <a class="btn btn-wa" data-wa="ceia" href="https://wa.me/5511961933025" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Reservar a ceia pelo WhatsApp</a>
+    </div>
+    <div class="ceia-cards">
+      <div class="ceia-card"><h3>Natal</h3><dl><dt>Adulto</dt><dd>R$ 150,00</dd><dt>6 a 10 anos</dt><dd>R$ 70,00</dd></dl></div>
+      <div class="ceia-card"><h3>Réveillon</h3><dl><dt>Adulto</dt><dd>R$ 170,00</dd><dt>6 a 10 anos</dt><dd>R$ 80,00</dd><dt>Até 5 anos</dt><dd>não paga</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== COMEMORE ======== -->
+<section class="sec alt-bg" id="comemore" aria-labelledby="h-comemore">
+  <div class="wrap comemore">
+    <figure class="rv"><img src="img/c-bolo.webp" srcset="img/c-bolo-m.webp 560w, img/c-bolo.webp 1030w" sizes="(max-width:900px) 100vw, 45vw" alt="Bolo com o nome Estância Caipira escrito na cobertura" width="1030" height="1030" loading="lazy"></figure>
+    <div>
+      <span class="rotulo">Aniversários e grupos</span>
+      <h2 id="h-comemore" class="rv">Comemore <em>aqui</em></h2>
+      <p class="lead rv">Mesa grande, comida farta e gente querida em volta. Recebemos aniversários, confraternizações e grupos, com espaço reservado para eventos.</p>
+      <div class="presente rv">
+        <strong>O aniversariante do dia ganha o rodízio de presente</strong>
+        <p>No dia do aniversário, vindo com mais 5 amigos adultos pagantes. Confirme as regras pelo WhatsApp ao reservar.</p>
+      </div>
+      <blockquote class="citacao rv"><q>Comemorei meu casamento civil lá, com mais ou menos 40 convidados, fiz reserva antecipada, e tudo correu super bem.</q><cite>Bia, no Google</cite></blockquote>
+      <div class="acoes"><a class="btn btn-wa" data-wa="grupo" href="https://wa.me/5511961933025" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Reservar para um grupo</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== AVALIAÇÕES ======== -->
+<section class="sec" id="avaliacoes" aria-labelledby="h-av">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="rotulo">Avaliações</span>
+        <h2 id="h-av" class="rv">“Saindo <em>fumacinha</em>”</h2>
+        <p class="lead rv">Trechos do que os clientes escrevem no Google, palavra por palavra, ao lado de fotos da casa.</p>
+      </div>
+      <div class="nota-google rv">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <b>4,5</b>
+        <span>19.417 avaliações no Google</span>
+        <a href="https://www.google.com/maps/place/Est%C3%A2ncia+Caipira/@-23.5228502,-46.6006394,17z/data=!4m6!3m5!1s0x94ce59b588bdc71d:0xd62ca7bc38e362c!8m2!3d-23.5228502!4d-46.6006394!16s%2Fg%2F11j0r757gj" target="_blank" rel="noopener">Ver todas no Google</a>
+      </div>
+    </div>
+
+    <div class="av-mural">
+      <!-- 1. a comida -->
+      <div class="av-bloco">
+        <figure class="av-foto f-g"><img src="img/av-fumaca.webp" srcset="img/av-fumaca-m.webp 560w, img/av-fumaca.webp 1080w" sizes="(max-width:900px) 100vw, 40vw" alt="Corredor do buffet com travessas de barro, vapor subindo e pimentas penduradas" width="1080" height="1350" loading="lazy"><figcaption class="etq"><span>“Tanta comida, saindo fumacinha”</span></figcaption></figure>
+        <article class="av a1 rv"><div class="topo-av"><b>Giselle Z.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>Quando chegamos na bancada, nossa senhora... Meu irmão quase teve um infarto, <mark>tanta comida, saindo fumacinha, borbulhando</mark>... […] O que mais gosto de lá é a manjubinha frita, creme de milho, o ossobuco cozido, derretendo, a moelinha molinha, bem temperada, quiabo... […]</blockquote></article>
+        <article class="av a2 rv"><div class="topo-av"><b>Michel N.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>A qualidade da comida - fartura, organização, apresentação e variedade - <mark>surpreendem bastante pelo preço</mark>. […] Na churrasqueira tinha costela, maninha, cupim, Linguiça e pão de alho. Bem feito e macio.</blockquote></article>
+        <figure class="av-foto f-p"><img src="img/av-balcao.webp" srcset="img/av-balcao-m.webp 560w, img/av-balcao.webp 1200w" sizes="(max-width:900px) 100vw, 56vw" alt="Balcão do buffet com saladas, sob o teto de madeira e um lustre de roda de carroça" width="1200" height="600" loading="lazy"><figcaption class="etq"><span>O balcão do buffet</span></figcaption></figure>
+      </div>
+
+      <!-- 2. sobremesa e pizza -->
+      <div class="av-bloco inv">
+        <figure class="av-foto f-g"><img src="img/av-tortas.webp" srcset="img/av-tortas-m.webp 560w, img/av-tortas.webp 1080w" sizes="(max-width:900px) 100vw, 40vw" alt="Sobremesas do buffet: pudim com calda de frutas vermelhas, torta de chocolate e doce em cubos" width="1080" height="1350" loading="lazy"><figcaption class="etq"><span>Sobremesas, já incluídas no buffet</span></figcaption></figure>
+        <article class="av a1 rv"><div class="topo-av"><b>Rosiane B.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>As sobremesas já estão incluídas no buffet e são uma delícia. <mark>No jantar ainda tem pizza servida na hora</mark>, quentinha e muito saborosa. O ambiente é super agradável, bem familiar, perfeito para ir com a família toda ou com grupos grandes de amigos.</blockquote></article>
+        <article class="av a2 rv"><div class="topo-av"><b>Fernanda M.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>Sempre que eu posso vou nesse restaurante, é o meu preferido. Na maioria das vezes vou no período da noite porque já fico no <mark>rodízio de pizza que é maravilhoso</mark>.</blockquote></article>
+        <div class="f-par">
+          <figure class="av-foto"><img src="img/av-forno.webp" alt="Forno a lenha de cúpula com chaminé de inox, diante da parede de ladrilho hidráulico" width="520" height="390" loading="lazy"><figcaption class="etq"><span>Um dos fornos a lenha</span></figcaption></figure>
+          <figure class="av-foto"><img src="img/prato-xadrez.webp" srcset="img/prato-xadrez-m.webp 560w, img/prato-xadrez.webp 1080w" sizes="(max-width:900px) 50vw, 28vw" alt="Prato do buffet com a logo da casa sobre a toalha xadrez azul" width="1080" height="608" loading="lazy"><figcaption class="etq"><span>O prato com a logo da casa</span></figcaption></figure>
+        </div>
+      </div>
+
+      <!-- 3. a casa -->
+      <div class="av-bloco largo">
+        <figure class="av-foto f-g"><img src="img/av-salao.webp" srcset="img/av-salao-m.webp 560w, img/av-salao.webp 1600w" sizes="(max-width:900px) 100vw, 1160px" alt="Salão com teto de vigas de madeira, mesas compridas, flores amarelas e piso de ladrilho" width="1600" height="686" loading="lazy"><figcaption class="etq"><span>“Ambiente temático de fazenda”</span></figcaption></figure>
+        <article class="av a1 rv"><div class="topo-av"><b>Vinicius O.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>Buffet livre para comer a vontade com ambiente temático de fazenda. […] culinária focada em pratos típicos mineiros e nordestinos como arroz tropeiro, mocotó, feijoada e etc. […] <mark>É comida de casa de vó.</mark></blockquote></article>
+        <article class="av a2 rv"><div class="topo-av"><b>Gilberto A.</b><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <blockquote>Fidedigno com a proposta, comida mineira self-service com sobremesa, qualidadeboa, ambiente amplo e agradável, <mark>banheiros sempre limpos e preços justo</mark>, lugar para ir com família e amigos</blockquote></article>
+        <figure class="av-foto f-p"><img src="img/av-janelas.webp" srcset="img/av-janelas-m.webp 560w, img/av-janelas.webp 780w" sizes="(max-width:900px) 100vw, 30vw" alt="Salão com cadeiras de madeira e janelas de venezianas azuis" width="780" height="975" loading="lazy"><figcaption class="etq"><span>As janelas azuis do salão</span></figcaption></figure>
+      </div>
+    </div>
+    <p class="av-credito">Fotos: Google Maps e Instagram da Estância Caipira.</p>
+  </div>
+</section>
+
+<!-- ======== COMO CHEGAR ======== -->
+<section class="sec alt-bg" id="como-chegar" aria-labelledby="h-chegar">
+  <div class="wrap">
+    <span class="rotulo">Como chegar</span>
+    <h2 id="h-chegar">No Carrefour <em>Vila Maria</em></h2>
+    <p class="lead">Na Marginal Tietê, dentro do Hipermercado Carrefour. Fácil de chegar e com estacionamento grátis.</p>
+    <div class="chegar">
+      <div>
+        <ol class="passos">
+          <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><b>Endereço</b><p>Av. Morvan Dias de Figueiredo, 3177, Vila Maria, São Paulo (SP), CEP 02063-000. Dentro do Hipermercado Carrefour.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></span>
+            <div><b>Estacionamento grátis</b><p>Use o estacionamento do Carrefour. Depois de pagar a comanda, valide o bilhete no caixa.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Todo dia, das 11h às 23h</b><p>Inclusive sábados, domingos e feriados. No Natal e no Ano-Novo (24, 25 e 31/12 e 1/1), confirme o horário pelo WhatsApp.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+            <div><b>Reservas e contato</b><p>WhatsApp <a data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener">(11) 96193-3025</a> · telefone <a href="tel:+551129542113">(11) 2954-2113</a></p></div></li>
+          <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/></svg></span>
+            <div><b>Para a família toda</b><p>Cadeirão, cardápio infantil, fraldário e acesso para cadeira de rodas.</p></div></li>
+        </ol>
+      </div>
+      <figure class="fachada">
+        <img src="img/fachada.webp" srcset="img/fachada-m.webp 560w, img/fachada.webp 1080w" sizes="(max-width:900px) 100vw, 45vw" alt="Fachada da Estância Caipira à noite, com o letreiro sobre madeira" width="1080" height="810" loading="lazy">
+      </figure>
+      <div class="mapa-col">
+        <div class="mapa-box" id="mapaBox">
+          <iframe src="https://maps.google.com/maps?q=Est%C3%A2ncia%20Caipira%2C%20Av.%20Morvan%20Dias%20de%20Figueiredo%2C%203177%20-%20Vila%20Maria%2C%20S%C3%A3o%20Paulo&amp;ll=-23.5228502,-46.6006394&amp;z=16&amp;hl=pt-BR&amp;output=embed"
+            title="Mapa do Google: Estância Caipira no Carrefour Vila Maria" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <span class="ao-vivo" aria-hidden="true"><i></i>Google Maps ao vivo</span>
+        </div>
+        <div class="links-mapa">
+          <a class="btn btn-sec" href="https://www.google.com/maps/dir/?api=1&destination=-23.5228502,-46.6006394" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-sec" href="https://waze.com/ul?ll=-23.5228502,-46.6006394&navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FINAL ======== -->
+<section class="sec final" aria-labelledby="h-final">
+  <div class="wrap">
+    <h2 class="bordao rv" id="h-final"><span class="l1">De dia, muita fartura…</span><span class="l2">de noite, também!</span></h2>
+    <p class="hoje-precos so-js rv" id="hojePrecos"></p>
+    <div class="acoes rv" style="margin-top:28px">
+      <a class="btn btn-wa" data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="d">Reservar almoço</span><span class="n">Reservar jantar</span></a>
+      <a class="btn btn-sec" href="#como-chegar">Como chegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="placa" aria-hidden="true"><img src="img/logo-440.webp" alt="" width="845" height="665" loading="lazy"></span>
+    <div>
+      <p><b>Estância Caipira · Restaurante e Pizzaria</b><br>Av. Morvan Dias de Figueiredo, 3177 (dentro do Hipermercado Carrefour), Vila Maria, São Paulo (SP)<br>Todo dia, das 11h às 23h</p>
+    </div>
+    <ul>
+      <li>WhatsApp <a data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener">(11) 96193-3025</a></li>
+      <li>Telefone <a href="tel:+551129542113">(11) 2954-2113</a></li>
+      <li><a href="https://www.instagram.com/estancia_caipira_sp/" target="_blank" rel="noopener">Instagram @estancia_caipira_sp</a></li>
+      <li><a href="https://www.facebook.com/EstanciaCaipiraSP/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <p class="peq">© Estância Caipira. Preços conferidos em novembro de 2026; podem mudar sem aviso. Avaliações reproduzidas do Google.</p>
+  </div>
+</footer>
+
+<!-- ======== BARRA DO CELULAR ======== -->
+<div class="barra so-js" role="region" aria-label="Atalhos">
+  <div class="alt" role="group" aria-label="Mostrar o site para o almoço ou o jantar">
+    <span class="pino" aria-hidden="true"></span>
+    <button type="button" data-face="dia" aria-pressed="true">Almoço</button>
+    <button type="button" data-face="noite" aria-pressed="false">Jantar</button>
+  </div>
+  <a class="btn btn-wa" data-wa href="https://wa.me/5511961933025" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Reservar</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol></svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="site.js?v=11"></script>
+</body>
+</html>
