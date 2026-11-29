@@ -78,17 +78,20 @@
   }
 
   var fitaUltima = null;
+  function textoFita(ref, t, a) {
+    if (t.h >= FECHA && a.esp) return 'Fechado agora · amanhã é fim de ano: horário e preços especiais · <a href="#ceia">confirme</a>';
+    else if (t.h >= FECHA) return 'Fechado agora · abrimos amanhã às 11h · almoço de ' + nomeDia(a) + ' ' + precoHtml('almoço', a);
+    else if (t.esp === 'ceia' && (ref === 'jantar' || t.h >= HORA_JANTAR)) return 'Hoje à noite: <b>' + (t.m === 12 && t.d === 24 ? 'Ceia de Natal' : 'Ceia de Réveillon') + '</b> · só com reserva · <a href="#ceia">ver preços</a>';
+    else if (t.esp) return 'Fim de ano: horário e preços especiais · confirme pelo WhatsApp antes de vir';
+    else if (t.h < ABRE) return 'Abrimos hoje às 11h · almoço de ' + nomeDia(t) + ' ' + precoHtml('almoço', t);
+    else if (precoAdulto(ref, t.wd, t.fer) == null) return 'Hoje, ' + nomeDia(t) + ' · preço do ' + ref + ': <a href="#precos">consulte</a> · bebidas à parte';
+    else return 'Hoje, ' + nomeDia(t) + ' · ' + ref + ' ' + precoHtml(ref, t) + ' por pessoa · bebidas à parte';
+  }
   function atualizar() {
-    var t = agora(), ref = refeicao(), a = amanha(t);
-    // fita do preço
-    var txt;
-    if (t.h >= FECHA && a.esp) txt = 'Fechado agora · amanhã é fim de ano: horário e preços especiais · <a href="#ceia">confirme</a>';
-    else if (t.h >= FECHA) txt = 'Fechado agora · abrimos amanhã às 11h · almoço de ' + nomeDia(a) + ' ' + precoHtml('almoço', a);
-    else if (t.esp === 'ceia' && (ref === 'jantar' || t.h >= HORA_JANTAR)) txt = 'Hoje à noite: <b>' + (t.m === 12 && t.d === 24 ? 'Ceia de Natal' : 'Ceia de Réveillon') + '</b> · só com reserva · <a href="#ceia">ver preços</a>';
-    else if (t.esp) txt = 'Fim de ano: horário e preços especiais · confirme pelo WhatsApp antes de vir';
-    else if (t.h < ABRE) txt = 'Abrimos hoje às 11h · almoço de ' + nomeDia(t) + ' ' + precoHtml('almoço', t);
-    else if (precoAdulto(ref, t.wd, t.fer) == null) txt = 'Hoje, ' + nomeDia(t) + ' · preço do ' + ref + ': <a href="#precos">consulte</a> · bebidas à parte';
-    else txt = 'Hoje, ' + nomeDia(t) + ' · ' + ref + ' ' + precoHtml(ref, t) + ' por pessoa · bebidas à parte';
+    var t = agora(), a = amanha(t);
+    // fita do preço: o texto do almoço e o do jantar ficam empilhados no mesmo lugar (a fita não muda de tamanho na troca)
+    var tA = textoFita('almoço', t, a), tJ = textoFita('jantar', t, a);
+    var txt = tA === tJ ? tA : '<span class="troca"><span class="d">' + tA + '</span><span class="n">' + tJ + '</span></span>';
     var ft = $('#fitaTxt'); if (ft && txt !== fitaUltima) { ft.innerHTML = txt; fitaUltima = txt; }
     // links do WhatsApp
     $$('[data-wa]').forEach(function (el) { el.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msgWa(el.dataset.wa)); });
@@ -115,48 +118,13 @@
     if (ceia && t.iso >= ceia.dataset.ate) ceia.hidden = true;
   }
 
-  /* Buffet e Pizzas trocam de lugar (no DOM, para leitor de tela e Tab seguirem a ordem visual),
-     sem pular a leitura de quem está no cardápio */
-  var cardapio = $('#cardapio'), buffet = $('#buffet'), pizzas = $('#pizzas'), pendente = false, timerOrdem = 0;
-  function aplicarOrdem(f) {
-    d.dataset.ordem = f;
-    var primeiro = f === 'noite' ? pizzas : buffet;
-    if (cardapio && cardapio.firstElementChild !== primeiro) cardapio.insertBefore(primeiro, cardapio.firstElementChild);
-  }
-  aplicarOrdem(d.dataset.ordem || face);
-  function podeReordenar() {
-    var r = cardapio.getBoundingClientRect();
-    return (r.bottom < 0 || r.top > innerHeight) && !cardapio.contains(document.activeElement);
-  }
-  function reordenar() {
-    clearTimeout(timerOrdem); timerOrdem = 0;
-    cardapio.classList.remove('trocando');
-    if (d.dataset.ordem === face) { pendente = false; return; }
-    if (!podeReordenar()) { pendente = true; return; }
-    pendente = false;
-    if (RM || d.classList.contains('vt')) { aplicarOrdem(face); refresh(); return; }
-    cardapio.classList.add('trocando');
-    timerOrdem = setTimeout(function () {
-      timerOrdem = 0;
-      aplicarOrdem(face);
-      cardapio.classList.remove('trocando');
-      refresh();
-    }, 300);
-  }
-  addEventListener('scroll', function () { if (pendente) reordenar(); }, { passive: true });
-  document.addEventListener('focusout', function () { if (pendente) setTimeout(reordenar, 0); });
-
   var palco = $('#palco');
   function aplicarFace(f) {
     face = f;
     d.classList.toggle('noite', f === 'noite');
     d.classList.toggle('dia', f === 'dia');
     atualizar();
-    reordenar();
     dispatchEvent(new CustomEvent('face', { detail: f }));
-    if (window.gsap && !RM) {
-      gsap.fromTo('.bordao .l2', { scale: .96 }, { scale: 1, duration: .6, ease: 'back.out(2)', transformOrigin: 'left center', overwrite: 'auto' });
-    }
   }
   /* A virada: quando a panela 3D não está na tela, a nova face se abre num círculo a partir do botão tocado */
   function setFace(f, x, y) {
@@ -227,7 +195,7 @@
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      import('./panela.js?v=11').then(function (m) {
+      import('./panela.js?v=24').then(function (m) {
         return m.iniciar({ canvas: canvas, palco: palco, face: face, rm: RM, mobile: matchMedia('(max-width: 900px)').matches });
       }).catch(function (e) { console.warn('3D indisponível:', e); palco.classList.remove('webgl'); });
     }, { rootMargin: '600px 0px' });
